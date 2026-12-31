@@ -11,37 +11,59 @@ let theme = 'ink';
 let pointer;
 let swiped = false;
 
-function render(direction = 0) {
-  const [key, label] = views[index];
+const cards = views.map(([key, label], i) => {
+  const card = i ? new Image(320,240) : screenButton.querySelector('img');
+  card.draggable = false;
+  card.alt = label + (key === 'library' ? '' : ', King of Having Fun by Medium Build');
+  if (i) screenButton.append(card);
+  return card;
+});
+
+function arrange(delta = 0) {
+  const previous = cards[(index - delta + cards.length) % cards.length];
+  cards.forEach((card, i) => {
+    const relative = (i - index + cards.length) % cards.length;
+    const before = getComputedStyle(card);
+    const start = {transform:before.transform, opacity:before.opacity};
+    card.getAnimations().filter(a => !a.transitionProperty).forEach(a => a.cancel());
+    card.dataset.place = relative === 0 ? 'front' : relative === 1 ? 'right' :
+      relative === cards.length-1 ? 'left' : 'back';
+    card.setAttribute('aria-hidden', String(relative !== 0));
+    if (!delta || reduced.matches || !card.animate) return;
+    const after = getComputedStyle(card);
+    const end = {transform:after.transform, opacity:after.opacity};
+    if (card === previous) {
+      // Lift the top card clear, then tuck it behind the new front.
+      const out = 'translate(' + (-delta*62) + '%, -9%) rotate(' + (-delta*17) + 'deg) scale(.98)';
+      card.animate([
+        {...start, zIndex:4, easing:'cubic-bezier(.35,0,.4,1)'},
+        {transform:out, opacity:0, zIndex:4, offset:.46},
+        {transform:out, opacity:0, zIndex:1, offset:.47, easing:'cubic-bezier(.2,.78,.2,1)'},
+        {...end, zIndex:relative === 1 ? 2 : 1}
+      ], {duration:480});
+    } else {
+      card.animate([start,end],{duration:410,easing:'cubic-bezier(.24,.8,.2,1)'});
+    }
+  });
   const name = theme === 'ink' ? 'Ink' : 'Paper';
-  const src = 'images/' + theme + '-' + key + '.png';
-  const next = new Image(320,240);
-  next.draggable = false;
-  next.alt = name + ', ' + label + (key === 'library' ? '' : ', King of Having Fun by Medium Build');
-  next.src = src;
+  document.querySelector('output').textContent = name + ', ' + views[index][1] + ', ' + (index+1) + ' of ' + views.length;
+}
+function setTheme(value) {
+  theme = value;
   choices.forEach(b => b.setAttribute('aria-pressed',b.dataset.theme === theme));
-  document.querySelector('output').textContent = name + ', ' + label + ', ' + (index+1) + ' of ' + views.length;
-  next.decode().then(() => {
-    if (src !== 'images/' + theme + '-' + views[index][0] + '.png') return;
-    const old = screenButton.lastElementChild;
-    screenButton.replaceChildren(old,next);
-    if (reduced.matches || !next.animate) return old.remove();
-    const fade = next.animate([
-      { opacity:0, transform:'translateX(' + direction*12 + 'px)' },
-      { opacity:1, transform:'none' }
-    ], {duration:220,easing:'cubic-bezier(.2,.7,.2,1)'});
-    fade.onfinish = () => old.remove();
-  }).catch(() => { screenButton.replaceChildren(next); });
+  cards.forEach((card, i) => {
+    card.src = 'images/' + theme + '-' + views[i][0] + '.png';
+  });
+  arrange();
 }
 function step(delta) {
   index = (index + delta + views.length) % views.length;
-  render(delta);
+  arrange(delta);
 }
+setTheme(theme);
 document.querySelector('.themes').hidden = false;
 choices.forEach(button => button.onclick = () => {
-  if (button.dataset.theme === theme) return;
-  theme = button.dataset.theme;
-  render();
+  if (button.dataset.theme !== theme) setTheme(button.dataset.theme);
 });
 screenButton.onpointerdown = e => {
   if (!e.isPrimary || e.button !== 0) return;
@@ -49,12 +71,22 @@ screenButton.onpointerdown = e => {
   pointer = {id:e.pointerId,x:e.clientX,y:e.clientY};
   screenButton.setPointerCapture(e.pointerId);
 };
-screenButton.onpointercancel = () => { pointer = null; };
+screenButton.onpointermove = e => {
+  if (pointer?.id !== e.pointerId || reduced.matches) return;
+  const dx = e.clientX - pointer.x;
+  if (Math.abs(dx) < Math.abs(e.clientY - pointer.y)) return;
+  cards[index].style.translate = 34 * Math.tanh(dx / 90) + 'px 0';
+};
+function releaseDrag() {
+  cards.forEach(card => card.style.removeProperty('translate'));
+  pointer = null;
+}
+screenButton.onpointercancel = releaseDrag;
 screenButton.onpointerup = e => {
   if (e.pointerId !== pointer?.id) return;
   const dx = e.clientX - pointer.x;
   swiped = Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(e.clientY - pointer.y);
-  pointer = null;
+  releaseDrag();
   if (swiped) step(dx < 0 ? 1 : -1);
 };
 screenButton.onclick = e => { if (!swiped || !e.detail) step(1); };

@@ -44,20 +44,38 @@ section { margin:clamp(44px,7.5svh,100px) auto clamp(28px,4.5svh,70px) }
 #screen {
   position:relative;
   display:block;
-  width:min(76vw,320px);
+  width:min(72vw,320px);
   aspect-ratio:4/3;
   margin:auto;
   border-radius:7px;
-  overflow:hidden;
-  box-shadow:0 0 0 1px #0002;
+  isolation:isolate;
   touch-action:pan-y pinch-zoom;
   -webkit-user-select:none;
   user-select:none;
 }
-#screen img { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+body { overflow-x:clip }
+#screen img {
+  position:absolute; inset:0; width:100%; height:100%;
+  transform-origin:50% 68%; border-radius:8px;
+  box-shadow:0 0 0 1px #0002,0 2px 5px #0000000d,0 9px 24px -9px #0003;
+  pointer-events:auto;
+}
+#screen [data-place="front"] { z-index:3; transform:rotate(-1.25deg) }
+#screen [data-place="left"] { z-index:1; transform:translate(-6%,-2%) rotate(-8deg) scale(.96) }
+#screen [data-place="right"] { z-index:2; transform:translate(6%,-2%) rotate(7deg) scale(.96) }
+#screen [data-place="back"] { z-index:0; transform:scale(.85); opacity:0 }
+#screen [aria-hidden="true"] { filter:contrast(.72) }
+#screen [data-place="back"] { pointer-events:none }
+#screen:focus-visible { outline-offset:26px }
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+  #screen img { transition:translate .32s cubic-bezier(.2,.8,.2,1) }
+  #screen:hover [data-place="left"] { translate:-1.5% 0 }
+  #screen:hover [data-place="right"] { translate:1.5% 0 }
+  #screen:hover [data-place="front"] { translate:0 -1.5% }
+}
 output { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
 .themes:not([hidden]),nav { display:flex; justify-content:center; align-items:center }
-.themes { margin-top:10px; font-size:15px }
+.themes { margin-top:25px; font-size:15px }
 .themes button { display:flex; gap:7px; align-items:center; height:44px; padding:0 12px; color:#707070 }
 .themes button::before { content:""; border:1px solid #aaa; border-radius:50%; width:9px; height:9px }
 .themes [aria-pressed=true] { color:black }
@@ -71,7 +89,7 @@ summary,nav>a {
 summary { background:#0a0a0a; color:white }
 nav>a { background:#f1f1f1 }
 summary::-webkit-details-marker { display:none }
-details { position:relative }
+details { position:relative; z-index:1 }
 .links {
   position:absolute; left:50%; bottom:calc(100% + 8px); transform:translateX(-50%);
   width:148px; padding:5px; border-radius:12px;
@@ -94,4 +112,7 @@ footer { padding:0 8px clamp(24px,4svh,64px); color:#707070; font-size:clamp(13p
 @media (max-width:480px) {
   .mark { width:36px; margin-bottom:24px }
   p,nav { font-size:15px }
+}
+@media (max-height:750px) {
+  main { padding-block:36px 28px }
 }
