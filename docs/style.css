@@ -18,7 +18,7 @@ body {
   grid-template-rows:1fr auto;
 }
 main { place-self:center; padding:clamp(22px,4.5svh,72px) 0 clamp(20px,3.5svh,56px) }
-.mark { display:block; width:clamp(24px,3.4svh,31px); margin:auto }
+.mark { fill:#484848; display:block; width:clamp(24px,3.4svh,31px); margin:auto }
 button,a,summary {
   font:inherit;
   letter-spacing:inherit;
