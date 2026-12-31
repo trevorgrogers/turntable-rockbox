@@ -8,7 +8,7 @@
 <meta property="og:image" content="https://trevorgrogers.github.io/turntable-rockbox/images/hero.png">
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="Inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=y1">
 </head>
 <body>
 <main>
@@ -19,8 +19,11 @@
   </header>
 
   <section aria-label="Theme preview">
-    <button id="screen" aria-label="Next screen" aria-describedby="state">
-      <img src="images/ink-playing.png" draggable="false" width="320" height="240" alt="Ink playing King of Having Fun by Medium Build">
+    <button id="screen" aria-label="Show next screen on the Y1" aria-describedby="state">
+      <img class="player" src="images/y1.jpg" width="888" height="1332" draggable="false" alt="">
+      <span class="display">
+        <img src="images/ink-playing.png" draggable="false" width="320" height="240" alt="Ink playing King of Having Fun by Medium Build">
+      </span>
     </button>
     <output id="state">Ink, Now Playing, 1 of 5</output>
     <div class="themes" role="group" aria-label="Choose a theme to preview" hidden>
@@ -42,6 +45,6 @@
   </nav>
 </main>
 <footer>iOS app for Plex and Jellyfin coming soon.</footer>
-<script src="preview.js"></script>
+<script src="preview.js?v=y1"></script>
 </body>
 </html>
