@@ -7,7 +7,7 @@ function show(n) {
   index = (n + screens.length) % screens.length;
   const name = theme === 'ink' ? 'Ink' : 'Paper';
   byId('display').src = path(index);
-  byId('display').alt = name + ' preview, ' + labels[index];
+  byId('display').alt = name + ' preview, ' + labels[index] + (index === 1 ? "" : ", King of Having Fun by Medium Build");
   byId('caption').textContent = '0' + (index+1) + ' / 05　 ' + labels[index];
   byId('single').textContent = 'Download ' + name + ' only';
   byId('single').href = document.querySelector('.cta').href.replace('Both',name);

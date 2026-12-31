@@ -14,7 +14,7 @@ Two minimalist Rockbox themes for the **Innioasis Y1 running at 320 × 240**. In
 | ![Ink playing](docs/images/ink-playing.png) | ![Paper playing](docs/images/paper-playing.png) |
 | ![Ink playlist](docs/images/ink-queue.png) | ![Paper playlist](docs/images/paper-queue.png) |
 
-Seven library rows, a slim now-playing footer and a 136 px square for cover art. Adjusting volume temporarily replaces the playback timer. When a track has no cover, a small symbol takes its place. The previews use the included bitmap fonts, example metadata and original sample artwork.
+Seven library rows, a slim now-playing footer and a 136 px square for cover art. Adjusting volume temporarily replaces the playback timer. When a track has no cover, a small symbol takes its place. The previews feature the title track from [*King of Having Fun* by Medium Build](https://open.spotify.com/album/6qvLeDfqPRk1w73Vh885S3). Cover art © Medium Build, LLC. The theme ZIPs contain no music or album artwork.
 
 ## Before installing
 
