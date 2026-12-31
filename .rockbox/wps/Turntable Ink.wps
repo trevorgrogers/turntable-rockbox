@@ -1,0 +1,43 @@
+%wd
+%Fl(2,Turntable-12.fnt)
+%Fl(3,Turntable-14.fnt)
+%Fl(4,Turntable-18.fnt)
+%xl(blank,missing.bmp,0,0)
+%?mv(1.5)<%Vd(gain)|%Vd(time)>
+%V(16,3,176,15,2)
+%Vf(A7A7AC)
+%Vb(000000)
+%?mp<Stopped|Now Playing|Paused|Forward|Rewind|Now Playing>
+%V(196,3,108,15,2)
+%Vf(A7A7AC)
+%Vb(000000)
+%ar%pp / %pe
+%V(92,22,136,136,1)
+%Vf(FFFFFF)
+%Vb(000000)
+%Cl(0,0,136,136,c,c)
+%?C<%Cd|%xd(blank)>
+%V(16,162,288,23,4)
+%Vf(FFFFFF)
+%Vb(000000)
+%s%ac%?it<%it|%fn>
+%V(16,186,288,18,3)
+%Vf(A7A7AC)
+%Vb(000000)
+%s%ac%?ia<%ia%?id< · %id>|%?id<%id|%d(1)>>
+%Vl(time,16,211,288,2,2)
+%Vf(FFFFFF)
+%Vb(606064)
+%pb(0,0,288,2,noborder)
+%Vl(time,16,218,288,15,2)
+%Vf(A7A7AC)
+%Vb(000000)
+%al%pc%ac%fc%ar-%pr
+%Vl(gain,16,211,288,2,2)
+%Vf(FFFFFF)
+%Vb(606064)
+%pv(0,0,288,2,noborder)
+%Vl(gain,16,218,288,15,2)
+%Vf(A7A7AC)
+%Vb(000000)
+%alVolume%ar%pv
