@@ -24,25 +24,25 @@ function arrange(delta = 0) {
   cards.forEach((card, i) => {
     const relative = (i - index + cards.length) % cards.length;
     const before = getComputedStyle(card);
-    const start = {transform:before.transform, opacity:before.opacity};
+    const start = {transform:before.transform, opacity:before.opacity, filter:before.filter, boxShadow:before.boxShadow};
     card.getAnimations().filter(a => !a.transitionProperty).forEach(a => a.cancel());
     card.dataset.place = relative === 0 ? 'front' : relative === 1 ? 'right' :
       relative === cards.length-1 ? 'left' : 'back';
     card.setAttribute('aria-hidden', String(relative !== 0));
     if (!delta || reduced.matches || !card.animate) return;
     const after = getComputedStyle(card);
-    const end = {transform:after.transform, opacity:after.opacity};
+    const end = {transform:after.transform, opacity:after.opacity, filter:after.filter, boxShadow:after.boxShadow};
     if (card === previous) {
       // Lift the top card clear, then tuck it behind the new front.
       const out = 'translate(' + (-delta*62) + '%, -9%) rotate(' + (-delta*17) + 'deg) scale(.98)';
       card.animate([
         {...start, zIndex:4, easing:'cubic-bezier(.35,0,.4,1)'},
-        {transform:out, opacity:0, zIndex:4, offset:.46},
-        {transform:out, opacity:0, zIndex:1, offset:.47, easing:'cubic-bezier(.2,.78,.2,1)'},
+        {transform:out, filter:end.filter, opacity:0, zIndex:4, offset:.46},
+        {transform:out, filter:end.filter, opacity:0, zIndex:1, offset:.47, easing:'cubic-bezier(.2,.78,.2,1)'},
         {...end, zIndex:relative === 1 ? 2 : 1}
       ], {duration:480});
     } else {
-      card.animate([start,end],{duration:410,easing:'cubic-bezier(.24,.8,.2,1)'});
+      card.animate([start,end],{duration:relative === 0 ? 305 : 410,easing:'cubic-bezier(.24,.8,.2,1)'});
     }
   });
   const name = theme === 'ink' ? 'Ink' : 'Paper';
@@ -50,6 +50,7 @@ function arrange(delta = 0) {
 }
 function setTheme(value) {
   theme = value;
+  screenButton.dataset.theme = theme;
   choices.forEach(b => b.setAttribute('aria-pressed',b.dataset.theme === theme));
   cards.forEach((card, i) => {
     card.src = 'images/' + theme + '-' + views[i][0] + '.png';
