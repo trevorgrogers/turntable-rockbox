@@ -18,16 +18,7 @@ body {
   grid-template-rows:1fr auto;
 }
 main { place-self:center; padding:clamp(22px,4.5svh,72px) 0 clamp(20px,3.5svh,56px) }
-.mark { display:block; width:43px; margin:0 auto 18px }
-h1 {
-  margin:0;
-  font-weight:555;
-  font-size:clamp(26px,7.1vw,40px);
-  line-height:1.07;
-  letter-spacing:-.027em;
-}
-p { margin:12px 0 0; color:#707070; font-weight:415 }
-p span::before { content:"·"; margin:0 .55em 0 .32em }
+.mark { display:block; width:clamp(24px,3.4svh,31px); margin:auto }
 button,a,summary {
   font:inherit;
   letter-spacing:inherit;
@@ -40,11 +31,11 @@ button,a,summary {
   -webkit-tap-highlight-color:transparent;
 }
 :focus-visible { outline:2px solid #111; outline-offset:4px; border-radius:3px }
-section { margin:clamp(18px,3svh,54px) auto clamp(12px,2svh,36px) }
+section { margin:clamp(22px,4svh,58px) auto clamp(12px,2svh,36px) }
 #screen {
   position:relative;
   display:block;
-  width:min(84vw,clamp(226px,34svh,380px));
+  width:min(84vw,clamp(226px,36svh,390px));
   aspect-ratio:2/3;
   margin:auto;
   touch-action:pan-y pinch-zoom;
@@ -79,7 +70,7 @@ section { margin:clamp(18px,3svh,54px) auto clamp(12px,2svh,36px) }
   background:linear-gradient(119deg,#fff1,transparent 55%);
 }
 #screen:focus-visible { outline-offset:6px }
-output { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+h1,output { margin:0; position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
 .themes:not([hidden]),nav { display:flex; justify-content:center; align-items:center }
 .themes { margin-top:clamp(16px,2.6svh,32px); font-size:15px }
 .themes button { display:flex; gap:7px; align-items:center; height:44px; padding:0 12px; color:#707070 }
@@ -116,20 +107,15 @@ footer { padding:0 8px clamp(16px,3svh,48px); color:#707070; font-size:clamp(13p
   @keyframes appear { from {translate:0 5px} }
 }
 @media (max-width:480px) {
-  .mark { width:36px; margin-bottom:16px }
-  p,nav { font-size:15px }
+  nav { font-size:15px }
 }
 @media (max-height:800px) {
   main { padding-block:20px }
-  .mark { width:32px; margin-bottom:12px }
-  h1 { font-size:clamp(25px,7vw,34px) }
-  p { margin-top:8px }
   section { margin:14px auto 10px }
-  #screen { width:min(82vw,clamp(204px,32svh,260px)) }
+  #screen { width:min(82vw,clamp(204px,35svh,280px)) }
 }
 @media (max-height:610px) {
   main { padding-block:14px 10px }
-  .mark { width:28px; margin-bottom:10px }
   section { margin:10px auto 8px }
   #screen { width:min(80vw,194px) }
   footer { padding-bottom:10px }
