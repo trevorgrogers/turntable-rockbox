@@ -1,4 +1,4 @@
-[![Turntable Ink playback and Paper library previews](docs/images/hero.png)](https://trevorgrogers.github.io/turntable-rockbox/)
+[![Two Innioasis Y1 players showing Now Playing in Ink and the music library in Paper](docs/images/hero.png)](https://trevorgrogers.github.io/turntable-rockbox/)
 
 **[Download both](https://github.com/trevorgrogers/turntable-rockbox/releases/latest/download/Turntable-Both-240p.zip)** · [Ink](https://github.com/trevorgrogers/turntable-rockbox/releases/latest/download/Turntable-Ink-240p.zip) · [Paper](https://github.com/trevorgrogers/turntable-rockbox/releases/latest/download/Turntable-Paper-240p.zip) · [Install guide](#install)
 
