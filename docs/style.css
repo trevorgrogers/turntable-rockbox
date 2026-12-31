@@ -18,7 +18,7 @@ body {
   grid-template-rows:1fr auto;
 }
 main { place-self:center; padding:clamp(22px,4.5svh,72px) 0 clamp(20px,3.5svh,56px) }
-.mark { fill:#484848; display:block; width:43px; margin:0 auto 18px }
+.mark { fill:#000000; display:block; width:43px; margin:0 auto 18px }
 h1 {
   margin:0;
   font-weight:555;
