@@ -1,54 +1,35 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Turntable Ink &amp; Paper — Rockbox for the Innioasis Y1</title>
-<meta name="description" content="Two minimal 320 × 240 Rockbox themes for the Innioasis Y1. Preview the screens, download Ink and Paper, and install them in minutes.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turntable — Ink &amp; Paper for Rockbox</title>
+<meta name="description" content="Ink and Paper are black and white Rockbox themes for the Innioasis Y1 at 320 × 240. Turntable for iOS is coming soon with Plex and Jellyfin.">
 <meta property="og:image" content="https://trevorgrogers.github.io/turntable-rockbox/images/hero.png">
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css">
-<header><a class="brand" href="./"><img src="mark.svg" alt="" width="34">Turntable</a><nav><a href="#install">Install</a><a href="https://github.com/trevorgrogers/turntable-rockbox">GitHub ↗</a></nav></header>
+</head>
+<body>
 <main>
-<section class="hero">
-<div class="copy">
-<small>Innioasis Y1 &nbsp; / &nbsp; Rockbox 240p</small>
-<h1>Turntable<span>.</span></h1>
-<p>Two quiet themes for your music player. Choose deep black Ink or bright white Paper.</p>
-<div class="choice" aria-label="Preview theme" role="group"><button aria-pressed="true" data-theme="ink"><i></i>Ink</button><button aria-pressed="false" data-theme="paper"><i></i>Paper</button></div>
-<a class="cta" href="https://github.com/trevorgrogers/turntable-rockbox/releases/latest/download/Turntable-Both-240p.zip">Download both <b>↓</b></a>
-<a id="single" href="https://github.com/trevorgrogers/turntable-rockbox/releases/latest/download/Turntable-Ink-240p.zip">Download Ink only</a>
-</div>
-<div class="demo">
-<div class="body">
-<div class="glass"><img alt="Turntable Ink playing King of Having Fun by Medium Build" width="320" height="240" id="display" src="images/ink-playing.png"></div>
-<div class="wheel">
-<button aria-label="Preview database" data-screen="1">MENU</button>
-<button aria-label="Previous screen" data-step="-1">◀◀</button>
-<button aria-label="Next screen" data-step="1">▶▶</button>
-<button aria-label="Toggle paused preview" id="pause">▶ Ⅱ</button>
-<button aria-label="Preview now playing" data-screen="0"></button>
-</div></div>
-<div class="caption"><button aria-label="Previous preview" data-step="-1">←</button><span id="caption" aria-live="polite">01 / 05　 Now Playing</span><button aria-label="Next preview" data-step="1">→</button></div>
-</div>
-</section>
-<section id="screens"><small>01 &nbsp; / &nbsp; Screens</small>
-<h2>On the player.</h2>
-<div class="shots">
-<figure><img src="images/ink-library.png" alt="Database with Artist selected"><figcaption>Seven rows of music</figcaption></figure>
-<figure><img src="images/ink-queue.png" alt="Current playlist with elapsed time"><figcaption>Playback in the footer</figcaption></figure>
-<figure><img src="images/ink-missing.png" alt="Small Turntable symbol in place of cover art"><figcaption>When artwork is missing</figcaption></figure></div>
-<p>Try the wheel or use the arrow keys to browse five screens. Featuring <a href="https://open.spotify.com/album/6qvLeDfqPRk1w73Vh885S3"><em>King of Having Fun</em> by Medium Build ↗</a>. Cover art © Medium Build, LLC.</p></section>
-<section id="install"><small>02 &nbsp; / &nbsp; Installation</small>
-<h2>Set up your Y1.</h2>
-<ol>
-<li><strong>Check your Rockbox build.</strong> Choose the 320 × 240 (240p) build with theme paths starting in <code>/.rockbox/</code>. The 360p build uses a different layout. If you see <code>/sdcard/.rockbox/</code> in a working theme’s configuration, this package needs different paths.</li>
-<li><strong>Download and unzip.</strong> Note your current theme and save your settings. Connect the Y1 in file transfer mode. On Mac, press ⌘ Shift . to show hidden folders.</li>
-<li><strong>Merge the contents.</strong> Copy the files inside <code>fonts</code>, <code>themes</code> and <code>wps</code> into their matching folders in the player’s existing <code>.rockbox</code> folder. Include the artwork folders in <code>wps</code>. Keep the existing folders in place.</li>
-<li><strong>Eject and choose.</strong> Open Settings → Theme Settings → Browse Theme Files. Select Turntable Ink or Turntable Paper. To switch back, select your previous theme.</li>
-</ol>
-<a class="cta" href="https://github.com/trevorgrogers/turntable-rockbox/releases/latest/download/Turntable-Both-240p.zip">Download both <b>↓</b></a>
-</section>
+  <section aria-label="Turntable themes">
+    <h1><img src="mark.svg" width="52" height="52" alt="">Turntable</h1>
+    <p>Rockbox themes for the Innioasis Y1 <span>320 × 240</span></p>
+    <div class="pair">
+      <a href="https://github.com/trevorgrogers/turntable-rockbox/releases/latest/download/Turntable-Ink-240p.zip" aria-label="Download Turntable Ink">
+        <img src="images/ink-playing.png" width="320" height="240" alt="Ink playing King of Having Fun by Medium Build">
+        Ink <span aria-hidden="true">↓</span>
+      </a>
+      <a href="https://github.com/trevorgrogers/turntable-rockbox/releases/latest/download/Turntable-Paper-240p.zip" aria-label="Download Turntable Paper">
+        <img src="images/paper-library.png" width="320" height="240" alt="Paper showing the music library">
+        Paper <span aria-hidden="true">↓</span>
+      </a>
+    </div>
+  </section>
+  <nav aria-label="Themes">
+    <a class="both" href="https://github.com/trevorgrogers/turntable-rockbox/releases/latest/download/Turntable-Both-240p.zip">Download both</a>
+    <a href="https://github.com/trevorgrogers/turntable-rockbox#install">Install guide ↗</a>
+  </nav>
+  <footer>iOS app for Plex and Jellyfin coming soon.</footer>
 </main>
-<footer><a href="https://github.com/trevorgrogers">Trevor Rogers</a><a href="https://github.com/trevorgrogers/turntable-rockbox/releases">Releases ↗</a></footer>
-<script src="preview.js"></script>
+</body>
 </html>

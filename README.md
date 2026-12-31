@@ -1,20 +1,8 @@
-# Turntable Ink & Paper
-
-Two minimalist Rockbox themes for the **Innioasis Y1 running at 320 × 240**. Ink puts your album covers on black. Paper pairs the same layout with a white background.
-
 [![Turntable Ink playback and Paper library previews](docs/images/hero.png)](https://trevorgrogers.github.io/turntable-rockbox/)
 
-**[Try the interactive player](https://trevorgrogers.github.io/turntable-rockbox/)** · **[Download both themes](https://github.com/trevorgrogers/turntable-rockbox/releases/latest/download/Turntable-Both-240p.zip)** · [Release notes](https://github.com/trevorgrogers/turntable-rockbox/releases/latest)
+**[Download both](https://github.com/trevorgrogers/turntable-rockbox/releases/latest/download/Turntable-Both-240p.zip)** · [Ink](https://github.com/trevorgrogers/turntable-rockbox/releases/latest/download/Turntable-Ink-240p.zip) · [Paper](https://github.com/trevorgrogers/turntable-rockbox/releases/latest/download/Turntable-Paper-240p.zip) · [Install guide](#install)
 
-## Choose a theme
-
-| [Download Turntable Ink ↓](https://github.com/trevorgrogers/turntable-rockbox/releases/latest/download/Turntable-Ink-240p.zip) | [Download Turntable Paper ↓](https://github.com/trevorgrogers/turntable-rockbox/releases/latest/download/Turntable-Paper-240p.zip) |
-| --- | --- |
-| ![Ink library](docs/images/ink-library.png) | ![Paper library](docs/images/paper-library.png) |
-| ![Ink playing](docs/images/ink-playing.png) | ![Paper playing](docs/images/paper-playing.png) |
-| ![Ink playlist](docs/images/ink-queue.png) | ![Paper playlist](docs/images/paper-queue.png) |
-
-Seven library rows, a slim now-playing footer and a 136 px square for cover art. Adjusting volume temporarily replaces the playback timer. When a track has no cover, a small symbol takes its place. The previews feature the title track from [*King of Having Fun* by Medium Build](https://open.spotify.com/album/6qvLeDfqPRk1w73Vh885S3). Cover art © Medium Build, LLC. The theme ZIPs contain no music or album artwork.
+iOS app for Plex and Jellyfin coming soon.
 
 ## Before installing
 
@@ -40,5 +28,7 @@ To switch back, choose your previous theme. The earlier Pivot 240 builds can sta
 [Report a problem](https://github.com/trevorgrogers/turntable-rockbox/issues) with the theme name, Rockbox version, display resolution and a photo of the affected screen.
 
 ## Credits
+
+The previews feature [*King of Having Fun* by Medium Build](https://open.spotify.com/album/6qvLeDfqPRk1w73Vh885S3). Cover art © Medium Build, LLC.
 
 Designed by [Trevor Rogers](https://github.com/trevorgrogers) for the [Y1 Rockbox port](https://github.com/rockbox-y1/rockbox). The included bitmap fonts are derived from [Inter](https://rsms.me/inter/) and distributed under the [SIL Open Font License 1.1](.rockbox/fonts/Turntable-OFL.txt).
