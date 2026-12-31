@@ -2,45 +2,55 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Turntable — Ink &amp; Paper for Rockbox</title>
-<meta name="description" content="Ink and Paper are black and white Rockbox themes for the Innioasis Y1 at 320 × 240. Turntable for iOS is coming soon with Plex and Jellyfin.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turntable for Rockbox — Ink &amp; Paper</title>
+<meta name="description" content="Compare Ink and Paper, two Rockbox themes for the Innioasis Y1 at 320 × 240. An iOS app for Plex and Jellyfin is coming soon.">
 <meta property="og:image" content="https://trevorgrogers.github.io/turntable-rockbox/images/hero.png">
 <link rel="icon" href="mark.svg">
+<link rel="preload" href="Inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+</svg>
 <header>
-  <h1>
-    <svg viewBox="10 16 76 70" aria-hidden="true"><ellipse cx="48" cy="36" rx="37" ry="16" transform="rotate(-17 48 36)"/><circle cx="57" cy="71" r="14"/></svg>
-    <img src="wordmark.svg" alt="Turntable">
-  </h1>
-  <div class="spec">Rockbox themes<br>Innioasis Y1 <span>320 × 240</span></div>
-  <nav>
-    <a href="https://github.com/trevorgrogers/turntable-rockbox/releases/latest/download/Turntable-Both-240p.zip">Download both <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M3 11l7 7 7-7"/></svg></a>
-    <a href="https://github.com/trevorgrogers/turntable-rockbox#install">Install guide <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg></a>
+  <svg class="mark" viewBox="10 14 76 74" aria-hidden="true"><ellipse cx="48" cy="36" rx="37" ry="16" transform="rotate(-17 48 36)"/><circle cx="57" cy="71" r="14"/></svg>
+  <div class="title">
+    <h1>Turntable for Rockbox</h1>
+    <p>Innioasis Y1 <span>320 × 240</span></p>
+  </div>
+  <nav aria-label="Get the themes">
+    <a class="pill guide" href="https://github.com/trevorgrogers/turntable-rockbox#install">Install guide <svg aria-hidden="true"><use href="#external"/></svg></a>
+    <a class="pill both" href="https://github.com/trevorgrogers/turntable-rockbox/releases/latest/download/Turntable-Both-240p.zip">Download both <svg aria-hidden="true"><use href="#download"/></svg></a>
   </nav>
 </header>
 <main aria-label="Compare themes">
   <div class="pair">
     <figure>
-      <button class="screen" aria-label="Next preview"><img width="320" height="240" src="images/ink-playing.png" alt="Ink playing King of Having Fun by Medium Build"></button>
-      <figcaption><a href="https://github.com/trevorgrogers/turntable-rockbox/releases/latest/download/Turntable-Ink-240p.zip" aria-label="Download Turntable Ink">Ink <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M3 11l7 7 7-7"/></svg></a></figcaption>
+      <button class="screen" aria-label="Next preview, Ink" aria-describedby="caption"><img draggable="false" width="320" height="240" src="images/ink-playing.png" alt="Ink playing King of Having Fun by Medium Build"></button>
+      <figcaption>Ink
+        <a class="single" href="https://github.com/trevorgrogers/turntable-rockbox/releases/latest/download/Turntable-Ink-240p.zip" aria-label="Download Turntable Ink"><span>Download</span><svg aria-hidden="true"><use href="#download"/></svg></a>
+      </figcaption>
     </figure>
     <figure>
-      <button class="screen" aria-label="Next preview"><img width="320" height="240" src="images/paper-library.png" alt="Paper showing the database"></button>
-      <figcaption><a href="https://github.com/trevorgrogers/turntable-rockbox/releases/latest/download/Turntable-Paper-240p.zip" aria-label="Download Turntable Paper">Paper <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M3 11l7 7 7-7"/></svg></a></figcaption>
+      <button class="screen" aria-label="Next preview, Paper" aria-describedby="caption"><img draggable="false" width="320" height="240" src="images/paper-library.png" alt="Paper showing the database"></button>
+      <figcaption>Paper
+        <a class="single" href="https://github.com/trevorgrogers/turntable-rockbox/releases/latest/download/Turntable-Paper-240p.zip" aria-label="Download Turntable Paper"><span>Download</span><svg aria-hidden="true"><use href="#download"/></svg></a>
+      </figcaption>
     </figure>
   </div>
-  <div class="switch" hidden>
-    <button id="prev" aria-label="Previous preview">←</button>
-    <output aria-live="polite">Overview</output>
-    <button id="next" aria-label="Next preview">→</button>
+  <div class="switch" role="group" aria-label="Screen previews" hidden>
+    <button id="prev" aria-label="Previous preview"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    <div class="position"><output id="caption" aria-live="polite">Overview</output><div class="dots" aria-hidden="true"></div></div>
+    <button id="next" aria-label="Next preview"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
   </div>
 </main>
 <footer>
   <p>iOS app for Plex and Jellyfin coming soon.</p>
-  <a href="https://github.com/trevorgrogers/turntable-rockbox">GitHub <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg></a>
+  <a href="https://github.com/trevorgrogers/turntable-rockbox">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
 </footer>
 <script src="preview.js"></script>
 </body>
