@@ -63,12 +63,12 @@ section { margin:clamp(18px,3svh,54px) auto clamp(12px,2svh,36px) }
 /* Projected axes of the LCD plane in the studio render. */
 .display {
   position:absolute;
-  left:25.510813%;
-  top:12.231006%;
+  left:8.912126%;
+  top:15.163923%;
   width:67.567566%;
   aspect-ratio:4/3;
   transform-origin:0 0;
-  transform:matrix(.970541,.065111,-.111756,.974613,0,0);
+  transform:matrix(.970541,-.065111,.111756,.974613,0,0);
   overflow:hidden;
   background:#080808;
 }
