@@ -103,7 +103,7 @@ details { position:relative; z-index:1 }
 }
 .links a { display:block; font-size:15px; line-height:44px; border-radius:8px }
 .links a:is(:hover,:focus-visible) { background:#efefef }
-footer { padding:0 8px clamp(16px,3svh,48px); color:#707070; font-size:clamp(13px,3.6vw,15px); font-weight:410 }
+footer { text-wrap:balance; padding:0 16px clamp(16px,3svh,48px); color:#707070; font-size:clamp(13px,3.6vw,15px); font-weight:410 }
 @media (hover:hover) {
   .themes button:hover { color:#000 }
   summary:hover { background:#303030 }

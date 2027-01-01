@@ -2,7 +2,7 @@
 
 **[Download both](https://github.com/trevorgrogers/turntable-rockbox/releases/latest/download/Turntable-Both-240p.zip)** · [Ink](https://github.com/trevorgrogers/turntable-rockbox/releases/latest/download/Turntable-Ink-240p.zip) · [Paper](https://github.com/trevorgrogers/turntable-rockbox/releases/latest/download/Turntable-Paper-240p.zip) · [Install guide](#install)
 
-iOS app for Plex and Jellyfin coming soon.
+Turntable for Plex and Jellyfin is coming soon to iOS, macOS, and tvOS.
 
 ## Before installing
 
